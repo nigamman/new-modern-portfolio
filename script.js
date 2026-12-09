@@ -15,3 +15,18 @@ const videoTrack=document.getElementById('videoTrack'),videoSlides=[...document.
 function showVideoSlide(index){activeVideoSlide=Math.max(0,Math.min(index,videoSlides.length-1));videoSlides.forEach((slide,i)=>{if(i!==activeVideoSlide)slide.querySelector('video')?.pause()});videoTrack.scrollTo({left:videoSlides[activeVideoSlide].offsetLeft-videoTrack.offsetLeft,behavior:reduce?'auto':'smooth'});videoDots.forEach((dot,i)=>dot.classList.toggle('active',i===activeVideoSlide));videoCurrent.textContent=String(activeVideoSlide+1).padStart(2,'0');videoPrev.disabled=activeVideoSlide===0;videoNext.disabled=activeVideoSlide===videoSlides.length-1}
 videoPrev?.addEventListener('click',()=>showVideoSlide(activeVideoSlide-1));videoNext?.addEventListener('click',()=>showVideoSlide(activeVideoSlide+1));videoDots.forEach((dot,i)=>dot.addEventListener('click',()=>showVideoSlide(i)));
 let videoScrollTimer;videoTrack?.addEventListener('scroll',()=>{clearTimeout(videoScrollTimer);videoScrollTimer=setTimeout(()=>{const width=videoSlides[0]?.getBoundingClientRect().width||1;showVideoSlide(Math.round(videoTrack.scrollLeft/width))},100)},{passive:true});showVideoSlide(0);
+
+
+// Premium motion details: stagger the existing reveal system without adding scroll work.
+if(!reduce){
+  document.querySelectorAll('.project-grid .card,.skills>div,.principles>div,.stats>div').forEach((el,i)=>{
+    el.style.transitionDelay=(Math.min(i%4,3)*55)+'ms';
+  });
+}
+// Pointer spotlight coordinates are already tracked for cards; keep the effect disabled
+// on coarse pointers and let CSS provide a quiet neutral fallback.
+if(fine&&!reduce){
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('pointerleave',()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%')});
+  });
+}
