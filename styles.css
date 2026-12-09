@@ -143,3 +143,27 @@ main{padding-inline:clamp(28px,4.8vw,68px)}
   .video-caption{align-items:flex-start;flex-direction:column;padding:16px}
   .video-caption h3{font-size:23px}
 }
+
+
+/* Clean video card: remove the heavy drop shadows and noisy stage gradient */
+.video-item,
+.video-item:hover{
+  box-shadow:none;
+  transform:none;
+  border-color:var(--line);
+}
+.video-stage{
+  background:#191a18;
+  box-shadow:none;
+}
+.video-stage video{
+  box-shadow:none;
+  border-radius:10px;
+}
+.video-caption{
+  box-shadow:none;
+}
+@media(prefers-reduced-motion:no-preference){
+  .video-item{transition:border-color .2s ease}
+  .video-item:hover{border-color:var(--line2)}
+}
