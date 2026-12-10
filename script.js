@@ -32,19 +32,29 @@ if(fine&&!reduce){
 }
 
 
-// Direction-aware timeline marker feedback (kept lightweight and passive).
-let lastScrollPosition=window.scrollY;
-let lastDirectionChange=0;
-const trackScrollDirection=()=>{
-  const current=window.scrollY;
-  const delta=current-lastScrollPosition;
-  if(Math.abs(delta)>3){
-    const direction=delta>0?'down':'up';
-    if(document.documentElement.dataset.scrollDirection!==direction){
-      document.documentElement.dataset.scrollDirection=direction;
-      lastDirectionChange=current;
-    }
-    lastScrollPosition=current;
-  }
-};
-addEventListener('scroll',trackScrollDirection,{passive:true});
+
+// Scroll-linked progress rail for the Experience timeline.
+// The fill follows the reader's position and reverses naturally when scrolling upward.
+const experienceTimeline=document.querySelector('#experience .timeline');
+if(experienceTimeline){
+  const experienceItems=[...experienceTimeline.querySelectorAll('li')];
+  let timelineFrame=0;
+  const updateExperienceProgress=()=>{
+    timelineFrame=0;
+    const rect=experienceTimeline.getBoundingClientRect();
+    const anchor=window.innerHeight*.46;
+    const progress=Math.max(0,Math.min(1,(anchor-rect.top)/Math.max(1,rect.height)));
+    experienceTimeline.style.setProperty('--timeline-progress',(progress*100)+'%');
+    experienceItems.forEach(item=>{
+      const markerPosition=item.offsetTop+24;
+      item.classList.toggle('is-passed',progress*rect.height>=markerPosition+2);
+      item.classList.toggle('is-current',progress*rect.height>=markerPosition-3&&progress*rect.height<=markerPosition+3);
+    });
+  };
+  const requestExperienceProgress=()=>{
+    if(!timelineFrame)timelineFrame=requestAnimationFrame(updateExperienceProgress);
+  };
+  addEventListener('scroll',requestExperienceProgress,{passive:true});
+  addEventListener('resize',requestExperienceProgress,{passive:true});
+  requestExperienceProgress();
+}
