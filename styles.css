@@ -572,3 +572,16 @@ a,button,.card,.video-item,.project-visual img,.photo-frame,.skills li,.timeline
   .nav .resume{font-size:0}
   .nav .resume:after{content:"Play ↗";font-size:10px;white-space:nowrap}
 }
+
+
+/* Start the experience rail at the first marker, not above it */
+@media(max-width:680px){
+  .section#experience .timeline:before{
+    top:30px;
+    height:calc(100% - 30px);
+  }
+  .section#experience .timeline:after{
+    top:30px;
+    height:max(0px,calc(var(--timeline-progress) - 30px));
+  }
+}
