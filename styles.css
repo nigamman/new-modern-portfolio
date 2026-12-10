@@ -465,3 +465,35 @@ a,button,.card,.video-item,.project-visual img,.photo-frame,.skills li,.timeline
 @media(max-width:390px){
   .section.contact{padding-top:28px}
 }
+
+
+/* Experience timeline: consistent entry rhythm, no trailing section divider */
+@media(max-width:680px){
+  .timeline{
+    border-left:1px solid var(--line);
+    margin:0 0 0 5px;
+    padding:0 0 0 18px;
+  }
+  .timeline li,
+  .timeline li:last-child{
+    padding:18px 0 20px;
+    margin:0;
+    border-top:1px solid var(--line)!important;
+    border-bottom:0!important;
+  }
+  .timeline li:first-child{padding-top:18px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li:after{left:-24px;top:24px}
+  .timeline li:before,
+  .timeline li.lit:before{display:none!important;content:none!important}
+  .timeline li.lit{border-color:var(--line)!important}
+  .timeline li+li{margin-top:0}
+  .section#experience{padding-bottom:0}
+  .section#experience .timeline{margin-bottom:0}
+  .section#experience+.section{padding-top:58px}
+}
+@media(max-width:390px){
+  .timeline li,.timeline li:last-child{padding-top:16px;padding-bottom:18px}
+  .timeline li:last-child{padding-bottom:0}
+  .section#experience+.section{padding-top:52px}
+}
