@@ -499,31 +499,69 @@ a,button,.card,.video-item,.project-visual img,.photo-frame,.skills li,.timeline
 }
 
 
-/* Experience polish: no rule directly under the heading; animate timeline markers with scroll direction */
+
+/* Scroll-linked experience progress rail: fills toward each milestone in either direction */
 @media(max-width:680px){
-  .section#experience .timeline li:first-child{border-top:0!important}
-  .section#experience .timeline li:first-child{padding-top:18px}
-  .timeline li:after{
-    transform-origin:center;
-    will-change:transform,box-shadow;
+  .section#experience .timeline{
+    position:relative;
+    border-left:0;
+    padding-left:23px;
+    margin-left:5px;
+    --timeline-progress:0%;
   }
-  html[data-scroll-direction="down"] .timeline li:after{
-    animation:marker-scroll-down .62s cubic-bezier(.2,.8,.2,1) both;
+  .section#experience .timeline:before,
+  .section#experience .timeline:after{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:2px;
+    height:100%;
+    border:0;
+    border-radius:3px;
+    pointer-events:none;
   }
-  html[data-scroll-direction="up"] .timeline li:after{
-    animation:marker-scroll-up .62s cubic-bezier(.2,.8,.2,1) both;
+  .section#experience .timeline:before{background:var(--line)}
+  .section#experience .timeline:after{
+    height:var(--timeline-progress);
+    background:var(--accent);
+    transition:height .12s linear;
   }
-}
-@keyframes marker-scroll-down{
-  0%{transform:scale(.72);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}
-  45%{transform:scale(1.32);box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 18%,transparent)}
-  100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}
-}
-@keyframes marker-scroll-up{
-  0%{transform:scale(.72);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}
-  45%{transform:scale(1.22);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 16%,transparent)}
-  100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}
+  .section#experience .timeline li,
+  .section#experience .timeline li:last-child{
+    position:relative;
+    border-top:1px solid var(--line)!important;
+    border-bottom:0!important;
+    padding:18px 0 20px;
+  }
+  .section#experience .timeline li:first-child{
+    border-top:0!important;
+    padding-top:18px;
+  }
+  .section#experience .timeline li:last-child{padding-bottom:0}
+  .section#experience .timeline li:after{
+    content:"";
+    position:absolute;
+    left:-29px;
+    top:24px;
+    width:12px;
+    height:12px;
+    border:2px solid var(--line2);
+    border-radius:50%;
+    background:var(--bg);
+    z-index:2;
+    transform:none;
+    box-shadow:0 0 0 3px var(--bg);
+    transition:background .22s ease,border-color .22s ease,box-shadow .22s ease;
+  }
+  .section#experience .timeline li.is-passed:after,
+  .section#experience .timeline li.is-current:after{
+    background:var(--accent);
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px var(--bg),0 0 0 6px color-mix(in srgb,var(--accent) 15%,transparent);
+  }
 }
 @media(prefers-reduced-motion:reduce){
-  html[data-scroll-direction] .timeline li:after{animation:none!important}
+  .section#experience .timeline:after{transition:none}
+  .section#experience .timeline li:after{transition:none}
 }
