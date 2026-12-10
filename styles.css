@@ -446,7 +446,7 @@ a,button,.card,.video-item,.project-visual img,.photo-frame,.skills li,.timeline
   .photo-frame:before{display:none}
 }
 
-@media(max-width:680px){.resume{width:auto;min-width:48px;padding-inline:7px;font-size:0}.resume:after{content:"Apps ↗";font-size:10px;white-space:nowrap}}
+@media(max-width:680px){.resume{width:auto;min-width:48px;padding-inline:7px;font-size:0}.resume:after{content:"Play ↗";font-size:10px;white-space:nowrap}}
 @media(max-width:390px){.resume{width:auto;min-width:46px;flex-basis:auto}}
 
 
@@ -564,4 +564,11 @@ a,button,.card,.video-item,.project-visual img,.photo-frame,.skills li,.timeline
 @media(prefers-reduced-motion:reduce){
   .section#experience .timeline:after{transition:none}
   .section#experience .timeline li:after{transition:none}
+}
+
+
+/* Mobile Play shortcut label */
+@media(max-width:680px){
+  .nav .resume{font-size:0}
+  .nav .resume:after{content:"Play ↗";font-size:10px;white-space:nowrap}
 }
