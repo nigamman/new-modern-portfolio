@@ -585,3 +585,27 @@ a,button,.card,.video-item,.project-visual img,.photo-frame,.skills li,.timeline
     height:max(0px,calc(var(--timeline-progress) - 30px));
   }
 }
+
+
+/* Desktop experience dividers: separators only between roles, all one neutral tone */
+@media(min-width:681px){
+  .section#experience .timeline li,
+  .section#experience .timeline li.lit,
+  .section#experience .timeline li:hover{
+    border-color:var(--line)!important;
+  }
+  .section#experience .timeline li:first-child{
+    border-top:0!important;
+  }
+  .section#experience .timeline li:last-child{
+    border-bottom:0!important;
+  }
+  .section#experience .timeline li:before,
+  .section#experience .timeline li.lit:before{
+    display:none!important;
+    content:none!important;
+  }
+  .section#experience .timeline li+li{
+    border-top:1px solid var(--line)!important;
+  }
+}
