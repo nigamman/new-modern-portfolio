@@ -46,7 +46,7 @@ if(experienceTimeline){
     const progress=Math.max(0,Math.min(1,(anchor-rect.top)/Math.max(1,rect.height)));
     experienceTimeline.style.setProperty('--timeline-progress',(progress*100)+'%');
     experienceItems.forEach(item=>{
-      const markerPosition=item.offsetTop+24;
+      const markerPosition=item.offsetTop+30;
       item.classList.toggle('is-passed',progress*rect.height>=markerPosition+2);
       item.classList.toggle('is-current',progress*rect.height>=markerPosition-3&&progress*rect.height<=markerPosition+3);
     });
