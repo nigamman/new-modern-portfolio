@@ -30,3 +30,21 @@ if(fine&&!reduce){
     card.addEventListener('pointerleave',()=>{card.style.setProperty('--mx','50%');card.style.setProperty('--my','50%')});
   });
 }
+
+
+// Direction-aware timeline marker feedback (kept lightweight and passive).
+let lastScrollPosition=window.scrollY;
+let lastDirectionChange=0;
+const trackScrollDirection=()=>{
+  const current=window.scrollY;
+  const delta=current-lastScrollPosition;
+  if(Math.abs(delta)>3){
+    const direction=delta>0?'down':'up';
+    if(document.documentElement.dataset.scrollDirection!==direction){
+      document.documentElement.dataset.scrollDirection=direction;
+      lastDirectionChange=current;
+    }
+    lastScrollPosition=current;
+  }
+};
+addEventListener('scroll',trackScrollDirection,{passive:true});
